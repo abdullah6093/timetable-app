@@ -11,9 +11,10 @@
     "lucide-react": "^0.441.0"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build"
-  },
+  "start": "react-scripts start",
+  "build": "react-scripts build",
+  "prebuild": "chmod +x node_modules/.bin/react-scripts"
+},
   "proxy": "http://localhost:5000",
   "browserslist": {
     "production": [">0.2%", "not dead", "not op_mini all"],
