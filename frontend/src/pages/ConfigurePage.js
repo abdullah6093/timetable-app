@@ -91,8 +91,8 @@ export default function ConfigurePage() {
 
   const loadDefaults = async () => {
     try {
-      const res = await axios.get('/api/data/defaults');
-      setCourses(res.data.courses);
+      const res = axios.get(`${process.env.REACT_APP_API_URL}/api/data/defaults`)
+      setCourses(res.data.courses);   
       setTeachers(res.data.teachers);
       setRooms(res.data.rooms);
       setGroups(res.data.student_groups);
@@ -128,7 +128,7 @@ export default function ConfigurePage() {
     setError(null);
 
     try {
-      const res = await axios.post('/api/timetable/generate', cfg);
+      const res = axios.post(`${process.env.REACT_APP_API_URL}/api/timetable/generate`, cfg)
       setResult(res.data);
       nav('/timetable');
     } catch (e) {
